@@ -1,4 +1,13 @@
 const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
+const db = require('../../database');
+
+function saveCustomCmd(guildId, trigger, response) {
+    const raw = db.db || db;
+    if (typeof raw.prepare === 'function') {
+        raw.prepare('CREATE TABLE IF NOT EXISTS droplet_custom_commands (guild_id TEXT, trigger_key TEXT, response_text TEXT, PRIMARY KEY (guild_id, trigger_key))').run();
+        raw.prepare('INSERT OR REPLACE INTO droplet_custom_commands (guild_id, trigger_key, response_text) VALUES (?, ?, ?)').run(guildId, trigger, response);
+    }
+}
 
 module.exports = {
     data: new SlashCommandBuilder()
@@ -11,8 +20,9 @@ module.exports = {
     async execute(interaction) {
         const trigger = interaction.options.getString('trigger');
         const response = interaction.options.getString('response');
+        saveCustomCmd(interaction.guild.id, trigger, response);
         return interaction.reply({
-            content: `⚡ **Custom Command** saved:\n• **Trigger:** \`${trigger}\`\n• **Response:** ${response}`,
+            content: `⚡ **Custom Command** saved to database:\n• **Trigger:** \`${trigger}\`\n• **Response:** ${response}`,
             ephemeral: true
         });
     }

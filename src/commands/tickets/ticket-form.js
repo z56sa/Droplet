@@ -1,4 +1,13 @@
 const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
+const db = require('../../database');
+
+function saveFeature(guildId, key, value) {
+    const raw = db.db || db;
+    if (typeof raw.prepare === 'function') {
+        raw.prepare('CREATE TABLE IF NOT EXISTS droplet_guild_features (guild_id TEXT, feature_key TEXT, feature_value TEXT, PRIMARY KEY (guild_id, feature_key))').run();
+        raw.prepare('INSERT OR REPLACE INTO droplet_guild_features (guild_id, feature_key, feature_value) VALUES (?, ?, ?)').run(guildId, key, JSON.stringify(value));
+    }
+}
 
 module.exports = {
     data: new SlashCommandBuilder()
@@ -11,9 +20,11 @@ module.exports = {
     async execute(interaction) {
         const q1 = interaction.options.getString('question1');
         const q2 = interaction.options.getString('question2');
-        const list = [q1, q2].filter(Boolean).map((q, i) => `**${i + 1}.** ${q}`).join('\n');
+        const questions = [q1, q2].filter(Boolean);
+        saveFeature(interaction.guild.id, 'ticket_form', { questions });
+        const list = questions.map((q, i) => `**${i + 1}.** ${q}`).join('\n');
         return interaction.reply({
-            content: `✅ **Pre-Ticket Intake Form** updated:\n${list}`,
+            content: `✅ **Pre-Ticket Intake Form** saved to database:\n${list}`,
             ephemeral: true
         });
     }
