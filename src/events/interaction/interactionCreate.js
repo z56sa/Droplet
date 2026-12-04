@@ -134,6 +134,24 @@ module.exports = {
         return interaction.editReply({ embeds: [balEmbed] });
       }
 
+      // 1.5 أزرار الرتب التلقائية (/selfrole)
+      if (interaction.isButton() && interaction.customId.startsWith('selfrole_')) {
+        const roleId = interaction.customId.replace('selfrole_', '');
+        const role = interaction.guild.roles.cache.get(roleId);
+        if (!role) return interaction.reply({ content: '❌ Role no longer exists.', ephemeral: true });
+        try {
+          if (interaction.member.roles.cache.has(roleId)) {
+            await interaction.member.roles.remove(roleId);
+            return interaction.reply({ content: `➖ Removed ${role}`, ephemeral: true });
+          } else {
+            await interaction.member.roles.add(roleId);
+            return interaction.reply({ content: `✅ Added ${role}`, ephemeral: true });
+          }
+        } catch {
+          return interaction.reply({ content: '❌ Missing permissions to manage this role.', ephemeral: true });
+        }
+      }
+
       // 2. التعامل مع أزرار الرتب التفاعلية (Reaction Roles)
       if (interaction.isButton() && interaction.customId.startsWith('rr_')) {
         await interaction.deferReply({ flags: 64 }).catch(() => { });
