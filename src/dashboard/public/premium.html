@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <title>Droplet BOT - Free vs Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #040714 !important; color: #fff !important; font-family: 'Cairo', sans-serif !important; }
+        .lang-ar { display: inline; } .lang-en { display: none; }
+        html[lang="ar"] .lang-ar { display: inline !important; } html[lang="ar"] .lang-en { display: none !important; }
+        html[lang="en"] .lang-ar { display: none !important; } html[lang="en"] .lang-en { display: inline !important; }
+        .droplet-btn-primary { background: linear-gradient(135deg, #a855f7 0%, #2563eb 100%); color: #fff; }
+    </style>
+    <script>
+        (function(){
+            var s = localStorage.getItem('droplet_dashboard_lang') || localStorage.getItem('droplet_lang') || 'en';
+            document.documentElement.setAttribute('lang', s);
+            document.documentElement.setAttribute('dir', s === 'ar' ? 'rtl' : 'ltr');
+        })();
+        function toggleDropletLang() {
+            var c = document.documentElement.getAttribute('lang') || 'en';
+            var n = c === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('droplet_dashboard_lang', n);
+            localStorage.setItem('droplet_lang', n);
+            location.reload();
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#050a16]">
+    <header class="h-20 bg-[#050a16]/90 backdrop-blur-md border-b border-blue-700/50 px-4 sm:px-8 md:px-12 flex items-center justify-between sticky top-0 z-50">
+        <a href="/" class="flex items-center gap-2.5 shrink-0">
+            <img src="/logo.png" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'" alt="Droplet" class="w-9 h-9 rounded-2xl object-cover ring-2 ring-blue-400/40">
+            <span class="text-lg sm:text-2xl font-black text-white whitespace-nowrap">Droplet BOT</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-white/90">
+            <a href="/" class="hover:text-blue-400 transition"><span class="lang-ar">الرئيسية</span><span class="lang-en">Home</span></a>
+            <a href="/protection" class="hover:text-blue-400 transition"><span class="lang-ar">الحماية</span><span class="lang-en">Protection</span></a>
+            <a href="/tickets" class="hover:text-blue-400 transition"><span class="lang-ar">التذاكر</span><span class="lang-en">Tickets</span></a>
+            <a href="/custom-commands" class="hover:text-blue-400 transition"><span class="lang-ar">الأوامر المخصصة</span><span class="lang-en">Custom Commands</span></a>
+            <a href="/premium" class="text-amber-300 transition">👑 <span class="lang-ar">بريميوم</span><span class="lang-en">Premium</span></a>
+        </nav>
+        <div class="flex items-center gap-2">
+            <button type="button" onclick="toggleDropletLang()" class="px-3 py-2 bg-white/5 hover:bg-white/10 border border-blue-500/20 text-blue-100 rounded-xl text-xs font-black">🌐 <span class="lang-ar">EN</span><span class="lang-en">AR</span></button>
+            <a href="/dashboard/manage" class="hidden sm:inline-flex px-4 py-2 droplet-btn-primary rounded-xl text-xs font-black"><span class="lang-ar">لوحة التحكم</span><span class="lang-en">Dashboard</span></a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-16 flex-1 w-full">
+        <div class="text-center mb-12">
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-black bg-amber-500/10 border border-amber-500/30 text-amber-300 mb-4">👑 Droplet Premium</span>
+            <h1 class="text-4xl sm:text-5xl font-black text-white mb-4"><span class="lang-ar">مقارنة الباقة المجانية والبريميوم</span><span class="lang-en">Free vs. Premium Comparison</span></h1>
+            <p class="text-gray-300 max-w-2xl mx-auto text-sm sm:text-base"><span class="lang-ar">كل ما تحتاجه لإدارة سيرفر احترافي، مع حدود مضاعفة ومميزات متقدمة في البريميوم.</span><span class="lang-en">Everything you need to run a professional server, with higher quotas and advanced automation in Premium.</span></p>
+        </div>
+
+        <div class="overflow-x-auto bg-[#0a1224]/90 border border-blue-500/20 rounded-3xl p-4 sm:p-6">
+            <table class="w-full text-sm text-start">
+                <thead>
+                    <tr class="border-b border-blue-500/20 text-gray-300">
+                        <th class="py-3 px-4"><span class="lang-ar">الميزة</span><span class="lang-en">Feature</span></th>
+                        <th class="py-3 px-4 text-emerald-400">Free</th>
+                        <th class="py-3 px-4 text-amber-300">Premium 👑</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-blue-500/10 text-gray-200">
+                    <tr><td class="py-3 px-4"><span class="lang-ar">قوائم تجاهل الحماية</span><span class="lang-en">Protection Ignore Lists</span></td><td class="py-3 px-4">2</td><td class="py-3 px-4 text-amber-300 font-bold">5</td></tr>
+                    <tr><td class="py-3 px-4"><span class="lang-ar">الإغلاق التلقائي (Auto Protection)</span><span class="lang-en">Auto Protection Lockdown</span></td><td class="py-3 px-4">—</td><td class="py-3 px-4 text-amber-300 font-bold">✓</td></tr>
+                    <tr><td class="py-3 px-4"><span class="lang-ar">رسائل الرتب التلقائية (Self Roles)</span><span class="lang-en">Self-Role Panels</span></td><td class="py-3 px-4">2</td><td class="py-3 px-4 text-amber-300 font-bold">15</td></tr>
+                    <tr><td class="py-3 px-4"><span class="lang-ar">رتبة للجميع (Role for Everyone)</span><span class="lang-en">Role for Everyone</span></td><td class="py-3 px-4">—</td><td class="py-3 px-4 text-amber-300 font-bold">✓</td></tr>
+                    <tr><td class="py-3 px-4"><span class="lang-ar">الـ Embeds المخصصة</span><span class="lang-en">Custom Embeds</span></td><td class="py-3 px-4">1</td><td class="py-3 px-4 text-amber-300 font-bold">10</td></tr>
+                    <tr><td class="py-3 px-4"><span class="lang-ar">الردود التلقائية</span><span class="lang-en">Auto-Replies</span></td><td class="py-3 px-4">10</td><td class="py-3 px-4 text-amber-300 font-bold">20</td></tr>
+                    <tr><td class="py-3 px-4"><span class="lang-ar">الرسائل المجدولة</span><span class="lang-en">Auto-Messages</span></td><td class="py-3 px-4">2</td><td class="py-3 px-4 text-amber-300 font-bold">10</td></tr>
+                    <tr><td class="py-3 px-4"><span class="lang-ar">جوائز المستويات (Level Rewards)</span><span class="lang-en">Level Rewards</span></td><td class="py-3 px-4">5</td><td class="py-3 px-4 text-amber-300 font-bold">15</td></tr>
+                    <tr><td class="py-3 px-4"><span class="lang-ar">تتبع الدعوات (Invite Tracking)</span><span class="lang-en">Invite Tracking</span></td><td class="py-3 px-4">—</td><td class="py-3 px-4 text-amber-300 font-bold">✓</td></tr>
+                    <tr><td class="py-3 px-4"><span class="lang-ar">مسح الرسائل / فك الحظر الجماعي</span><span class="lang-en">Clear / Unban All Limit</span></td><td class="py-3 px-4">100</td><td class="py-3 px-4 text-amber-300 font-bold">1,000</td></tr>
+                    <tr><td class="py-3 px-4"><span class="lang-ar">إضافة إيموجي دفعة واحدة</span><span class="lang-en">Add Emoji at Once</span></td><td class="py-3 px-4">1</td><td class="py-3 px-4 text-amber-300 font-bold">10</td></tr>
+                    <tr><td class="py-3 px-4"><span class="lang-ar">اختصارات الأوامر</span><span class="lang-en">Command Shortcuts</span></td><td class="py-3 px-4">1</td><td class="py-3 px-4 text-amber-300 font-bold">5</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center mt-10">
+            <a href="https://discord.gg/zduGPYv7pE" target="_blank" class="inline-flex px-8 py-4 droplet-btn-primary rounded-2xl font-black text-sm shadow-xl">
+                <span class="lang-ar">تواصل معنا للترقية في سيرفر الدعم</span>
+                <span class="lang-en">Upgrade via Support Server</span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="border-t border-blue-700/50 bg-[#04070f] py-8 text-center text-gray-400 text-xs">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span>© Droplet BOT 2026</span>
+            <div class="flex gap-4">
+                <a href="/" class="hover:text-blue-400"><span class="lang-ar">الرئيسية</span><span class="lang-en">Home</span></a>
+                <a href="/privacy" class="hover:text-blue-400"><span class="lang-ar">الخصوصية</span><span class="lang-en">Privacy</span></a>
+                <a href="/terms" class="hover:text-blue-400"><span class="lang-ar">الشروط</span><span class="lang-en">Terms</span></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

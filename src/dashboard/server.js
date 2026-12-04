@@ -213,6 +213,12 @@ module.exports = function (app, client) {
     app.get(['/', '/dashboard'], (req, res) => {
         return res.sendFile(require('path').join(__dirname, 'public', 'index.html'));
     });
+    app.get('/protection', (req, res) => res.sendFile(require('path').join(__dirname, 'public', 'protection.html')));
+    app.get('/tickets', (req, res) => res.sendFile(require('path').join(__dirname, 'public', 'tickets.html')));
+    app.get('/custom-commands', (req, res) => res.sendFile(require('path').join(__dirname, 'public', 'custom-commands.html')));
+    app.get('/premium', (req, res) => res.sendFile(require('path').join(__dirname, 'public', 'premium.html')));
+    app.get(['/privacy', '/privacy-policy'], (req, res) => res.sendFile(require('path').join(__dirname, '..', '..', 'privacy.html')));
+    app.get(['/terms', '/terms-of-use'], (req, res) => res.sendFile(require('path').join(__dirname, '..', '..', 'terms.html')));
 
     // 1.1 Real Bot Info API - used by landing page stats
     // 🏷️ نسخة التشغيل الحية (عام — للتحقق من وصول التحديثات للاستضافة)

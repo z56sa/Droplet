@@ -257,38 +257,71 @@
 <body class="min-h-screen flex flex-col justify-between bg-[#050a16] purple-glow-bg" data-droplet-manual-lang="1">
 
     <!-- Header Navbar -->
-    <header class="h-20 bg-[#050a16]/90 backdrop-blur-md border-b border-blue-700/50 px-6 sm:px-12 flex items-center justify-between sticky top-0 z-50">
+    <header class="h-20 bg-[#050a16]/90 backdrop-blur-md border-b border-blue-700/50 px-4 sm:px-8 md:px-12 flex items-center justify-between sticky top-0 z-50">
         
         <!-- Logo -->
-        <a href="/" class="flex items-center gap-3 group">
-            <img id="navBotAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Droplet" class="w-10 h-10 rounded-2xl object-cover ring-2 ring-blue-400/40 shadow-lg shadow-blue-400/20 group-hover:scale-105 transition-transform">
-            <span id="navBotName" class="text-2xl font-black tracking-tight text-white">Droplet BOT</span>
+        <a href="/" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+            <img id="navBotAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Droplet" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl object-cover ring-2 ring-blue-400/40 shadow-lg shadow-blue-400/20 group-hover:scale-105 transition-transform">
+            <span id="navBotName" class="text-lg sm:text-2xl font-black tracking-tight text-white whitespace-nowrap">Droplet BOT</span>
         </a>
 
         <!-- Center Nav Links -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-white">
-            <a href="https://discord.gg/zduGPYv7pE" target="_blank" class="hover:text-blue-400 transition">
-                <span class="lang-ar">سيرفر الدعم</span>
-                <span class="lang-en">Support Server</span>
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-white/90">
+            <a href="/" class="text-blue-400 transition whitespace-nowrap">
+                <span class="lang-ar">الرئيسية</span>
+                <span class="lang-en">Home</span>
             </a>
-            <a href="#features" class="hover:text-blue-400 transition">
-                <span class="lang-ar">المميزات والأنظمة</span>
-                <span class="lang-en">Features & Systems</span>
+            <a href="/protection" class="hover:text-blue-400 transition whitespace-nowrap">
+                <span class="lang-ar">الحماية</span>
+                <span class="lang-en">Protection</span>
+            </a>
+            <a href="/tickets" class="hover:text-blue-400 transition whitespace-nowrap">
+                <span class="lang-ar">التذاكر</span>
+                <span class="lang-en">Tickets</span>
+            </a>
+            <a href="/custom-commands" class="hover:text-blue-400 transition whitespace-nowrap">
+                <span class="lang-ar">الأوامر المخصصة</span>
+                <span class="lang-en">Custom Commands</span>
+            </a>
+            <a href="/premium" class="hover:text-amber-400 text-amber-300 transition whitespace-nowrap flex items-center gap-1">
+                <span>👑</span>
+                <span class="lang-ar">بريميوم</span>
+                <span class="lang-en">Premium</span>
+            </a>
+            <a href="https://discord.gg/zduGPYv7pE" target="_blank" class="hover:text-blue-400 transition whitespace-nowrap">
+                <span class="lang-ar">سيرفر الدعم</span>
+                <span class="lang-en">Support</span>
             </a>
         </nav>
 
         <!-- CTA Buttons -->
-        <div class="flex items-center gap-3">
-            <button type="button" onclick="toggleDropletLang()" class="droplet-lang-toggle-btn px-3 py-2 bg-white/5 hover:bg-white/10 border border-blue-500/20 text-blue-100 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <button type="button" onclick="toggleDropletLang()" class="droplet-lang-toggle-btn px-2.5 sm:px-3 py-2 bg-white/5 hover:bg-white/10 border border-blue-500/20 text-blue-100 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
                 <span class="text-sm">🌐</span>
                 <span class="lang-toggle-label font-black text-xs uppercase tracking-wider">AR</span>
             </button>
-            <a href="/dashboard/manage" class="px-5 py-2.5 droplet-btn-primary rounded-xl text-xs font-black shadow-lg">
+            <a href="/dashboard/manage" class="hidden sm:inline-flex px-4 sm:px-5 py-2 sm:py-2.5 droplet-btn-primary rounded-xl text-xs font-black shadow-lg whitespace-nowrap">
                 <span class="lang-ar">لوحة التحكم</span>
                 <span class="lang-en">Dashboard</span>
             </a>
+            <button type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" aria-label="Toggle menu" class="lg:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-blue-500/20 text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
         </div>
     </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden fixed inset-x-0 top-20 z-40 bg-[#050a16]/95 backdrop-blur-xl border-b border-blue-700/50 px-6 py-5 shadow-2xl">
+        <nav class="flex flex-col gap-3 text-sm font-bold text-white">
+            <a href="/" class="py-2 px-3 rounded-xl bg-blue-500/10 text-blue-400"><span class="lang-ar">الرئيسية</span><span class="lang-en">Home</span></a>
+            <a href="/protection" class="py-2 px-3 rounded-xl hover:bg-white/5"><span class="lang-ar">الحماية</span><span class="lang-en">Protection</span></a>
+            <a href="/tickets" class="py-2 px-3 rounded-xl hover:bg-white/5"><span class="lang-ar">التذاكر</span><span class="lang-en">Tickets</span></a>
+            <a href="/custom-commands" class="py-2 px-3 rounded-xl hover:bg-white/5"><span class="lang-ar">الأوامر المخصصة</span><span class="lang-en">Custom Commands</span></a>
+            <a href="/premium" class="py-2 px-3 rounded-xl hover:bg-white/5 text-amber-300">👑 <span class="lang-ar">بريميوم</span><span class="lang-en">Premium</span></a>
+            <a href="https://discord.gg/zduGPYv7pE" target="_blank" class="py-2 px-3 rounded-xl hover:bg-white/5"><span class="lang-ar">سيرفر الدعم</span><span class="lang-en">Support Server</span></a>
+            <a href="/dashboard/manage" class="mt-2 py-3 px-4 droplet-btn-primary rounded-xl text-center font-black"><span class="lang-ar">لوحة التحكم</span><span class="lang-en">Dashboard</span></a>
+        </nav>
+    </div>
 
     <!-- Main Hero Section -->
     <main class="max-w-4xl mx-auto px-6 py-20 text-center flex-1 flex flex-col items-center justify-center">
@@ -508,29 +541,75 @@
                         <span class="lang-en">Engaging multiplayer chat games (Capitals, Word Scramble, Fast Typing) with dedicated channel binding and full control.</span>
                     </p>
                 </div>
+
+                <!-- 8. Self-Roles, Embeds & Auto-Replies -->
+                <div class="bg-[#0a1224]/90 border border-blue-500/20 hover:border-blue-500/40 rounded-3xl p-6 shadow-xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-2xl text-indigo-400 mb-4 shadow-lg shadow-indigo-900/20">
+                        🏷️
+                    </div>
+                    <h3 class="text-lg font-black text-white mb-2">
+                        <span class="lang-ar">الرتب التلقائية والردود الذكية</span>
+                        <span class="lang-en">Self-Roles, Embeds & Auto-Replies</span>
+                    </h3>
+                    <p class="text-xs text-white leading-relaxed">
+                        <span class="lang-ar">لوحات اختيار الرتب بضغطة زر، منشئ Embeds مخصص، ردود تلقائية ورسائل مجدولة، وتتبع الدعوات (Invite Tracking).</span>
+                        <span class="lang-en">One-click self-role panels, custom embed builder, smart auto-replies, scheduled auto-messages, and invite tracking.</span>
+                    </p>
+                </div>
+
+                <!-- 9. Custom Commands & Automation -->
+                <div class="bg-[#0a1224]/90 border border-blue-500/20 hover:border-blue-500/40 rounded-3xl p-6 shadow-xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-600/20 border border-amber-500/30 flex items-center justify-center text-2xl text-amber-400 mb-4 shadow-lg shadow-amber-900/20">
+                        ⚡
+                    </div>
+                    <h3 class="text-lg font-black text-white mb-2">
+                        <span class="lang-ar">الأوامر المخصصة والأتمتة</span>
+                        <span class="lang-en">Custom Commands & Automation</span>
+                    </h3>
+                    <p class="text-xs text-white leading-relaxed">
+                        <span class="lang-ar">أوامر وأحداث تلقائية عند إرسال رسالة أو دخول عضو أو فتح تذكرة، مع شروط وقوالب جاهزة (تفعيل عضو، لقب تلقائي، روم ميديا).</span>
+                        <span class="lang-en">Custom commands and event triggers on message, join, or ticket events with conditions and ready-made templates.</span>
+                    </p>
+                </div>
             </div>
         </section>
 
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-blue-700/50 bg-[#04070f] py-8 text-center text-gray-500 text-xs font-semibold">
-        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <footer class="border-t border-blue-700/50 bg-[#04070f] py-12 text-gray-400 text-xs font-semibold">
+        <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-start">
             <div>
-                <span class="lang-ar">جميع الحقوق محفوظة ©</span>
-                <span class="lang-en">All rights reserved ©</span>
-                <span class="text-white font-bold"> Droplet BOT</span> 2026
+                <div class="text-white font-black text-base mb-2">Droplet BOT</div>
+                <p class="text-gray-400 leading-relaxed mb-3">
+                    <span class="lang-ar">بوت ديسكورد متكامل للحماية، التذاكر، الاقتصاد، الأتمتة، ولوحة تحكم ويب شاملة.</span>
+                    <span class="lang-en">All-in-one Discord bot for protection, tickets, economy, automation, and a full web dashboard.</span>
+                </p>
+                <div class="text-gray-500">
+                    <span class="lang-ar">جميع الحقوق محفوظة ©</span>
+                    <span class="lang-en">All rights reserved ©</span>
+                    <span class="text-white font-bold"> Droplet BOT</span> 2026
+                </div>
             </div>
-            <div class="flex items-center gap-4 text-white">
-                <a href="https://discord.gg/zduGPYv7pE" target="_blank" class="hover:text-blue-400 transition">
-                    <span class="lang-ar">سيرفر الدعم الفني</span>
-                    <span class="lang-en">Support Server</span>
-                </a>
-                <span>•</span>
-                <a href="/dashboard/manage" class="hover:text-blue-400 transition">
-                    <span class="lang-ar">لوحة التحكم</span>
-                    <span class="lang-en">Dashboard</span>
-                </a>
+            <div class="flex flex-col gap-2">
+                <div class="text-white font-black mb-1">
+                    <span class="lang-ar">الصفحات</span>
+                    <span class="lang-en">Pages</span>
+                </div>
+                <a href="/protection" class="hover:text-blue-400 transition"><span class="lang-ar">الحماية</span><span class="lang-en">Protection</span></a>
+                <a href="/tickets" class="hover:text-blue-400 transition"><span class="lang-ar">التذاكر</span><span class="lang-en">Tickets</span></a>
+                <a href="/custom-commands" class="hover:text-blue-400 transition"><span class="lang-ar">الأوامر المخصصة</span><span class="lang-en">Custom Commands</span></a>
+                <a href="/premium" class="hover:text-amber-400 text-amber-300 transition"><span class="lang-ar">بريميوم</span><span class="lang-en">Premium</span></a>
+            </div>
+            <div class="flex flex-col gap-2">
+                <div class="text-white font-black mb-1">
+                    <span class="lang-ar">روابط مهمة</span>
+                    <span class="lang-en">Links & Legal</span>
+                </div>
+                <a href="https://discord.gg/zduGPYv7pE" target="_blank" class="hover:text-blue-400 transition"><span class="lang-ar">سيرفر الدعم الفني</span><span class="lang-en">Support Server</span></a>
+                <a href="/dashboard/manage" class="hover:text-blue-400 transition"><span class="lang-ar">لوحة التحكم</span><span class="lang-en">Dashboard</span></a>
+                <a href="/privacy" class="hover:text-blue-400 transition"><span class="lang-ar">سياسة الخصوصية</span><span class="lang-en">Privacy Policy</span></a>
+                <a href="/terms" class="hover:text-blue-400 transition"><span class="lang-ar">شروط الاستخدام</span><span class="lang-en">Terms of Use</span></a>
             </div>
         </div>
     </footer>
