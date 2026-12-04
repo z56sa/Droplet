@@ -216,7 +216,6 @@ module.exports = function (app, client) {
     app.get('/protection', (req, res) => res.sendFile(require('path').join(__dirname, 'public', 'protection.html')));
     app.get('/tickets', (req, res) => res.sendFile(require('path').join(__dirname, 'public', 'tickets.html')));
     app.get('/custom-commands', (req, res) => res.sendFile(require('path').join(__dirname, 'public', 'custom-commands.html')));
-    app.get('/premium', (req, res) => res.sendFile(require('path').join(__dirname, 'public', 'premium.html')));
     app.get(['/privacy', '/privacy-policy'], (req, res) => res.sendFile(require('path').join(__dirname, '..', '..', 'privacy.html')));
     app.get(['/terms', '/terms-of-use'], (req, res) => res.sendFile(require('path').join(__dirname, '..', '..', 'terms.html')));
 
@@ -3394,7 +3393,8 @@ formFieldsHtml = `                    <div class="space-y-6 text-right" dir="rtl
             { name: '/mute', desc: '\u0625\u0633\u0643\u0627\u062a \u0639\u0636\u0648 \u0643\u062a\u0627\u0628\u064a\u0627\u064b \u0648\u0635\u0648\u062a\u064a\u0627\u064b', badge: '\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0625\u062f\u0627\u0631\u064a\u0629', icon: '\ud83d\udd07' },
             { name: '/nickname', desc: '\u062a\u063a\u064a\u064a\u0631 \u0644\u0642\u0628 \u0639\u0636\u0648', badge: '\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0625\u062f\u0627\u0631\u064a\u0629', icon: '\u270f\ufe0f' },
             { name: '/role', desc: '\u0625\u062f\u0627\u0631\u0629 \u0623\u062f\u0648\u0627\u0631 \u0627\u0644\u0623\u0639\u0636\u0627\u0621', badge: '\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0625\u062f\u0627\u0631\u064a\u0629', icon: '\ud83c\udf96\ufe0f' },
-            { name: '/role-all', desc: '\u0625\u0639\u0637\u0627\u0621 \u0631\u062a\u0628\u0629 \u0644\u062c\u0645\u064a\u0639 \u0627\u0644\u0623\u0639\u0636\u0627\u0621 \u0623\u0648 \u0625\u0632\u0627\u0644\u062a\u0647\u0627 \u0645\u0646\u0647\u0645', badge: '\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0625\u062f\u0627\u0631\u064a\u0629', icon: '\ud83d\udc65' },
+            { name: '/role-all', desc: '\u0625\u0639\u0637\u0627\u0621 \u0631\u062a\u0628\u0629 \u0644\u062c\u0645\u064a\u0639 \u0627\u0644\u0623\u0639\u0636\u0627\u0621 \u0623\u0648 \u0625\u0632\u0627\u0644\u062a\u0647\u0627 \u0645\u0646\u0647\u0645', badge: '\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0625\u062f\u0627\u0631\u064a\u0629', icon: '\ud83d\udc65' },
+
             { name: '/unbanall', desc: 'Bulk unban members (up to 1000)', badge: 'Admin', icon: '??' },
             { name: '/selfrole', desc: 'Create one-click self-role button panel', badge: 'Admin', icon: '???' },
             { name: '/addemoji', desc: 'Add custom emojis in bulk or from URL', badge: 'Admin', icon: '??' },
