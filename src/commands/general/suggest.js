@@ -19,16 +19,17 @@ const EMOJI = {
 };
 
 function buildEmbed({ userId, username, ts, shortId, title, idea, statusText, color, up, down }) {
+    const divider = '──────────────────────────────────';
+    const body = title ? `**${title}**\n${idea}` : `${idea}`;
     return new EmbedBuilder()
         .setColor(color)
         .setTitle(`${EMOJI.idea} اقتراح جديد`)
         .setDescription(
             `${EMOJI.user} <@${userId}> • ${username}\n` +
             `${EMOJI.calendar} <t:${ts}:R> • \`${shortId}\`\n` +
-            `────────────────────\n` +
-            `**${title}**\n` +
-            `${idea}\n` +
-            `────────────────────\n` +
+            `${divider}\n` +
+            `${body}\n` +
+            `${divider}\n` +
             `**الحالة:** ${statusText}\n` +
             `${EMOJI.up} **${up}** • ${EMOJI.down} **${down}**\n` +
             `${buildProgressBar(up, down)}`
@@ -86,8 +87,12 @@ module.exports = {
         ),
 
     async execute(interaction) {
-        const idea = interaction.options.getString('idea');
-        const title = interaction.options.getString('title') || 'تفاصيل الاقتراح';
+        const idea = interaction.options.getString('idea')
+            || interaction.options.getString('suggestion')
+            || interaction.options.getString('text')
+            || interaction.options.getString('content')
+            || 'لا يوجد تفاصيل إضافية';
+        const title = interaction.options.getString('title') || '';
         const shortId = Math.random().toString(36).substring(2, 10);
         const ts = Math.floor(Date.now() / 1000);
 
