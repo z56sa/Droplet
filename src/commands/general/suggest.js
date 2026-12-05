@@ -18,7 +18,7 @@ const EMOJI = {
     up: '<:1549579708025540658:1578724278029918330>',
     accept: '<:1549579886220419172:1578726491985019042>',
     reject: '<:1549579543105372200:1578740532648087633>',
-    review: '<:1549579742192074762:1578726593688371211>'
+    review: '🔍'
 };
 
 function buildEmbed({ userId, username, ts, shortId, title, idea, statusText, color, up, down }) {
