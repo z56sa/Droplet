@@ -2,7 +2,7 @@ const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, Butt
 
 function buildProgressBar(up, down, length = 10) {
     const total = up + down;
-    const ratio = total === 0 ? 1 : up / total;
+    const ratio = total === 0 ? 0 : up / total;
     const filled = Math.round(ratio * length);
     const empty = length - filled;
     const percent = Math.round(ratio * 100);
