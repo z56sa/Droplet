@@ -291,7 +291,7 @@ function renderSketch(item) {
   // الرسمة نفسها — تدوير عشوائي ±10 درجات وانعكاس أفقي أحياناً (صعوبة إضافية عادلة)
   ctx.save();
   ctx.translate(W / 2, H / 2);
-  ctx.rotate((Math.random() - 0.5) * 0.35);
+  ctx.rotate((Math.random() - 0.5) * 0.75);
   if (Math.random() < 0.5) ctx.scale(-1, 1);
   ctx.translate(-W / 2, -H / 2);
   const painter = new SketchPainter(ctx);
@@ -377,7 +377,7 @@ module.exports = {
       const embed = new EmbedBuilder()
         .setColor('#e67e22')
         .setTitle('🎨 لعبة غارتيك — خمّن الرسمة!')
-        .setDescription('**البوت رسم لوحة مشوشة لكلمة سرية…**\nشنو هذه الرسمة؟ اكتب الإجابة في الشات!\n\n⏱️ معك **30 ثانية فقط** — أول إجابة صحيحة تفوز.\n💡 تلميح بعد الـ 18 ثانية.')
+        .setDescription('**البوت رسم لوحة مشوشة لكلمة سرية…**\nشنو هذه الرسمة؟ اكتب الإجابة في الشات!\n\n⏱️ معك **20 ثانية فقط** — أول إجابة صحيحة تفوز.\n💡 تلميح (عدد الحروف فقط) بعد 14 ثانية.')
         .setImage('attachment://gartic.png')
         .setFooter({ text: `الجائزة: ${rewardCoins} 🪙 | بدأها: ${starter.username}` })
         .setTimestamp();
@@ -385,15 +385,15 @@ module.exports = {
       await replyMethod({ embeds: [embed], files: [attachment] });
 
       const filter = m => !m.author.bot;
-      const collector = channel.createMessageCollector({ filter, time: 30000 });
+      const collector = channel.createMessageCollector({ filter, time: 20000 });
 
-      // تلميح بعد 18 ثانية (عدد الحروف بهمزات المسافات المستبعدة)
+      // تلميح بعد 14 ثانية (عدد الحروف فقط لزيادة الصعوبة)
       hintTimer = setTimeout(() => {
         if (answered || hintSent) return;
         hintSent = true;
         const letters = item.word.replace(/\s+/g, '').length;
-        channel.send(`💡 **تلميح:** ${item.hint}\n📝 الكلمة تتكون من **${letters} حروف**`).catch(() => {});
-      }, 18000);
+        channel.send(`💡 **تلميح:** الكلمة تتكون من **${letters} حروف**`).catch(() => {});
+      }, 14000);
 
       collector.on('collect', async msg => {
         const guess = normalizeArabicText(msg.content);
