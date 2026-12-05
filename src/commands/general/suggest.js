@@ -15,7 +15,10 @@ const EMOJI = {
     calendar: '<:1549579132399128610:1578724414982201454>',
     pending: '<:1549579715520634983:1578724384191938650>',
     down: '<:1549579491196542987:1578724344211701933>',
-    up: '<:1549579708025540658:1578724278029918330>'
+    up: '<:1549579708025540658:1578724278029918330>',
+    accept: '<:1549579742192074762:1578726593688371211>',
+    reject: '<:1549579886220419172:1578726491985019042>',
+    review: '<:1549579543105372200:1578740532648087633>'
 };
 
 function buildEmbed({ userId, username, ts, shortId, title, idea, statusText, color, up, down }) {
@@ -54,17 +57,17 @@ function buildButtons(up, down) {
         new ButtonBuilder()
             .setCustomId('suggest_accept')
             .setLabel('قبول')
-            .setEmoji('✅')
+            .setEmoji(EMOJI.accept)
             .setStyle(ButtonStyle.Success),
         new ButtonBuilder()
             .setCustomId('suggest_reject')
             .setLabel('رفض')
-            .setEmoji('❌')
+            .setEmoji(EMOJI.reject)
             .setStyle(ButtonStyle.Danger),
         new ButtonBuilder()
             .setCustomId('suggest_review')
             .setLabel('قيد الدراسة')
-            .setEmoji('🔍')
+            .setEmoji(EMOJI.review)
             .setStyle(ButtonStyle.Secondary)
     );
 
@@ -154,13 +157,13 @@ module.exports = {
             }
 
             if (i.customId === 'suggest_accept') {
-                statusText = `✅ مقبول (بواسطة <@${i.user.id}>)`;
+                statusText = `${EMOJI.accept} مقبول (بواسطة <@${i.user.id}>)`;
                 color = 0x10b981;
             } else if (i.customId === 'suggest_reject') {
-                statusText = `❌ مرفوض (بواسطة <@${i.user.id}>)`;
+                statusText = `${EMOJI.reject} مرفوض (بواسطة <@${i.user.id}>)`;
                 color = 0xef4444;
             } else if (i.customId === 'suggest_review') {
-                statusText = `🔍 قيد الدراسة (بواسطة <@${i.user.id}>)`;
+                statusText = `${EMOJI.review} قيد الدراسة (بواسطة <@${i.user.id}>)`;
                 color = 0x3b82f6;
             }
 
