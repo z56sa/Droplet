@@ -1,6 +1,6 @@
 const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits } = require('discord.js');
 
-function buildProgressBar(up, down, length = 12) {
+function buildProgressBar(up, down, length = 10) {
     const total = up + down;
     const ratio = total === 0 ? 1 : up / total;
     const filled = Math.round(ratio * length);
