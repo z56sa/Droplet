@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits } = require('discord.js');
 
 function buildProgressBar(up, down, length = 12) {
     const total = up + down;
@@ -7,6 +7,58 @@ function buildProgressBar(up, down, length = 12) {
     const empty = length - filled;
     const percent = Math.round(ratio * 100);
     return `${'🟩'.repeat(filled)}${'⬛'.repeat(empty)} ${percent}%`;
+}
+
+function buildEmbed({ userId, username, ts, shortId, title, idea, statusText, color, up, down }) {
+    return new EmbedBuilder()
+        .setColor(color)
+        .setTitle('💡 اقتراح جديد')
+        .setDescription(
+            `👤 <@${userId}> • ${username}\n` +
+            `📅 <t:${ts}:R> • \`${shortId}\`\n` +
+            `────────────────────\n` +
+            `**${title}**\n` +
+            `${idea}\n` +
+            `────────────────────\n` +
+            `**الحالة:** ${statusText}\n` +
+            `👍 **${up}** • 👎 **${down}**\n` +
+            `${buildProgressBar(up, down)}`
+        );
+}
+
+function buildButtons(up, down) {
+    const voteRow = new ActionRowBuilder().addComponents(
+        new ButtonBuilder()
+            .setCustomId('suggest_up')
+            .setLabel(String(up))
+            .setEmoji('👍')
+            .setStyle(ButtonStyle.Success),
+        new ButtonBuilder()
+            .setCustomId('suggest_down')
+            .setLabel(String(down))
+            .setEmoji('👎')
+            .setStyle(ButtonStyle.Danger)
+    );
+
+    const adminRow = new ActionRowBuilder().addComponents(
+        new ButtonBuilder()
+            .setCustomId('suggest_accept')
+            .setLabel('قبول')
+            .setEmoji('✅')
+            .setStyle(ButtonStyle.Success),
+        new ButtonBuilder()
+            .setCustomId('suggest_reject')
+            .setLabel('رفض')
+            .setEmoji('❌')
+            .setStyle(ButtonStyle.Danger),
+        new ButtonBuilder()
+            .setCustomId('suggest_review')
+            .setLabel('قيد الدراسة')
+            .setEmoji('💬')
+            .setStyle(ButtonStyle.Secondary)
+    );
+
+    return [voteRow, adminRow];
 }
 
 module.exports = {
@@ -30,52 +82,78 @@ module.exports = {
         const shortId = Math.random().toString(36).substring(2, 10);
         const ts = Math.floor(Date.now() / 1000);
 
-        const embed = new EmbedBuilder()
-            .setColor(0xf59e0b)
-            .setTitle('💡 اقتراح جديد')
-            .setDescription(
-                `👤 <@${interaction.user.id}> • ${interaction.user.username}\n` +
-                `📅 <t:${ts}:R> • \`${shortId}\`\n` +
-                `────────────────────\n` +
-                `**${title}**\n` +
-                `${idea}\n` +
-                `────────────────────\n` +
-                `**الحالة:** ⏳ معلّق\n` +
-                `👍 **0** • 👎 **0**\n` +
-                `${buildProgressBar(0, 0)}`
-            );
+        const upVoters = new Set();
+        const downVoters = new Set();
+        let statusText = '⏳ معلّق';
+        let color = 0xf59e0b;
 
-        const voteRow = new ActionRowBuilder().addComponents(
-            new ButtonBuilder()
-                .setCustomId('suggest_up')
-                .setLabel('0')
-                .setEmoji('👍')
-                .setStyle(ButtonStyle.Success),
-            new ButtonBuilder()
-                .setCustomId('suggest_down')
-                .setLabel('0')
-                .setEmoji('👎')
-                .setStyle(ButtonStyle.Danger)
-        );
+        const state = () => ({
+            userId: interaction.user.id,
+            username: interaction.user.username,
+            ts,
+            shortId,
+            title,
+            idea,
+            statusText,
+            color,
+            up: upVoters.size,
+            down: downVoters.size
+        });
 
-        const adminRow = new ActionRowBuilder().addComponents(
-            new ButtonBuilder()
-                .setCustomId('suggest_accept')
-                .setLabel('قبول')
-                .setEmoji('✅')
-                .setStyle(ButtonStyle.Success),
-            new ButtonBuilder()
-                .setCustomId('suggest_reject')
-                .setLabel('رفض')
-                .setEmoji('❌')
-                .setStyle(ButtonStyle.Danger),
-            new ButtonBuilder()
-                .setCustomId('suggest_review')
-                .setLabel('قيد الدراسة')
-                .setEmoji('💬')
-                .setStyle(ButtonStyle.Secondary)
-        );
+        const msg = await interaction.reply({
+            embeds: [buildEmbed(state())],
+            components: buildButtons(0, 0),
+            fetchReply: true
+        });
 
-        await interaction.reply({ embeds: [embed], components: [voteRow, adminRow] });
+        const collector = msg.createMessageComponentCollector({ time: 7 * 24 * 60 * 60 * 1000 });
+
+        collector.on('collect', async i => {
+            if (i.customId === 'suggest_up') {
+                if (upVoters.has(i.user.id)) {
+                    upVoters.delete(i.user.id);
+                } else {
+                    upVoters.add(i.user.id);
+                    downVoters.delete(i.user.id);
+                }
+                return i.update({
+                    embeds: [buildEmbed(state())],
+                    components: buildButtons(upVoters.size, downVoters.size)
+                });
+            }
+
+            if (i.customId === 'suggest_down') {
+                if (downVoters.has(i.user.id)) {
+                    downVoters.delete(i.user.id);
+                } else {
+                    downVoters.add(i.user.id);
+                    upVoters.delete(i.user.id);
+                }
+                return i.update({
+                    embeds: [buildEmbed(state())],
+                    components: buildButtons(upVoters.size, downVoters.size)
+                });
+            }
+
+            if (!i.memberPermissions?.has(PermissionFlagsBits.ManageGuild) && !i.memberPermissions?.has(PermissionFlagsBits.ModerateMembers)) {
+                return i.reply({ content: '❌ هذا الإجراء متاح للإدارة فقط.', ephemeral: true });
+            }
+
+            if (i.customId === 'suggest_accept') {
+                statusText = `✅ مقبول (بواسطة <@${i.user.id}>)`;
+                color = 0x10b981;
+            } else if (i.customId === 'suggest_reject') {
+                statusText = `❌ مرفوض (بواسطة <@${i.user.id}>)`;
+                color = 0xef4444;
+            } else if (i.customId === 'suggest_review') {
+                statusText = `💬 قيد الدراسة (بواسطة <@${i.user.id}>)`;
+                color = 0x3b82f6;
+            }
+
+            return i.update({
+                embeds: [buildEmbed(state())],
+                components: buildButtons(upVoters.size, downVoters.size)
+            });
+        });
     }
 };
