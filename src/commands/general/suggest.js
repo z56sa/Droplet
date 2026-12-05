@@ -54,7 +54,7 @@ function buildButtons(up, down) {
         new ButtonBuilder()
             .setCustomId('suggest_review')
             .setLabel('قيد الدراسة')
-            .setEmoji('💬')
+            .setEmoji('🔍')
             .setStyle(ButtonStyle.Secondary)
     );
 
@@ -146,7 +146,7 @@ module.exports = {
                 statusText = `❌ مرفوض (بواسطة <@${i.user.id}>)`;
                 color = 0xef4444;
             } else if (i.customId === 'suggest_review') {
-                statusText = `💬 قيد الدراسة (بواسطة <@${i.user.id}>)`;
+                statusText = `🔍 قيد الدراسة (بواسطة <@${i.user.id}>)`;
                 color = 0x3b82f6;
             }
 
