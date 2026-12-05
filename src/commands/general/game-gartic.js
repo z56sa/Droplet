@@ -298,6 +298,24 @@ function renderSketch(item) {
   item.draw(painter);
   ctx.restore();
 
+  // تشويش بصري إضافي فوق الرسمة (خطوط ودوائر متداخلة) لتصعيب التخمين
+  ctx.save();
+  ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
+  ctx.lineWidth = 2.2;
+  for (let i = 0; i < 18; i++) {
+    ctx.beginPath();
+    const x1 = Math.random() * W, y1 = Math.random() * H;
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 + (Math.random() - 0.5) * 180, y1 + (Math.random() - 0.5) * 180);
+    ctx.stroke();
+  }
+  for (let i = 0; i < 8; i++) {
+    ctx.beginPath();
+    ctx.arc(Math.random() * W, Math.random() * H, 15 + Math.random() * 45, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+
   return canvas.toBuffer('image/png');
 }
 
