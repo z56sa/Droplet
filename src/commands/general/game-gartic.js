@@ -291,27 +291,27 @@ function renderSketch(item) {
   // الرسمة نفسها — تدوير عشوائي ±10 درجات وانعكاس أفقي أحياناً (صعوبة إضافية عادلة)
   ctx.save();
   ctx.translate(W / 2, H / 2);
-  ctx.rotate((Math.random() - 0.5) * 0.75);
+  ctx.rotate((Math.random() - 0.5) * 0.35);
   if (Math.random() < 0.5) ctx.scale(-1, 1);
   ctx.translate(-W / 2, -H / 2);
   const painter = new SketchPainter(ctx);
   item.draw(painter);
   ctx.restore();
 
-  // تشويش بصري إضافي فوق الرسمة (خطوط ودوائر متداخلة) لتصعيب التخمين
+  // تشويش بصري متوازن فوق الرسمة لتصعيب التخمين مع بقاء الشكل واضحاً
   ctx.save();
-  ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
-  ctx.lineWidth = 2.2;
-  for (let i = 0; i < 18; i++) {
+  ctx.strokeStyle = 'rgba(71, 85, 105, 0.25)';
+  ctx.lineWidth = 1.6;
+  for (let i = 0; i < 8; i++) {
     ctx.beginPath();
     const x1 = Math.random() * W, y1 = Math.random() * H;
     ctx.moveTo(x1, y1);
-    ctx.lineTo(x1 + (Math.random() - 0.5) * 180, y1 + (Math.random() - 0.5) * 180);
+    ctx.lineTo(x1 + (Math.random() - 0.5) * 140, y1 + (Math.random() - 0.5) * 140);
     ctx.stroke();
   }
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 4; i++) {
     ctx.beginPath();
-    ctx.arc(Math.random() * W, Math.random() * H, 15 + Math.random() * 45, 0, Math.PI * 2);
+    ctx.arc(Math.random() * W, Math.random() * H, 15 + Math.random() * 35, 0, Math.PI * 2);
     ctx.stroke();
   }
   ctx.restore();
