@@ -9,19 +9,28 @@ function buildProgressBar(up, down, length = 10) {
     return `${'🟩'.repeat(filled)}${'⬛'.repeat(empty)} ${percent}%`;
 }
 
+const EMOJI = {
+    idea: '<:1549579667822878841:1578724496997752842>',
+    user: '<:1549579939060125747:1578724456946212956>',
+    calendar: '<:1549579132399128610:1578724414982201454>',
+    pending: '<:1549579715520634983:1578724384191938650>',
+    down: '<:1549579491196542987:1578724344211701933>',
+    up: '<:1549579708025540658:1578724278029918330>'
+};
+
 function buildEmbed({ userId, username, ts, shortId, title, idea, statusText, color, up, down }) {
     return new EmbedBuilder()
         .setColor(color)
-        .setTitle('💡 اقتراح جديد')
+        .setTitle(`${EMOJI.idea} اقتراح جديد`)
         .setDescription(
-            `👤 <@${userId}> • ${username}\n` +
-            `📅 <t:${ts}:R> • \`${shortId}\`\n` +
+            `${EMOJI.user} <@${userId}> • ${username}\n` +
+            `${EMOJI.calendar} <t:${ts}:R> • \`${shortId}\`\n` +
             `────────────────────\n` +
             `**${title}**\n` +
             `${idea}\n` +
             `────────────────────\n` +
             `**الحالة:** ${statusText}\n` +
-            `👍 **${up}** • 👎 **${down}**\n` +
+            `${EMOJI.up} **${up}** • ${EMOJI.down} **${down}**\n` +
             `${buildProgressBar(up, down)}`
         );
 }
@@ -31,12 +40,12 @@ function buildButtons(up, down) {
         new ButtonBuilder()
             .setCustomId('suggest_up')
             .setLabel(String(up))
-            .setEmoji('👍')
+            .setEmoji(EMOJI.up)
             .setStyle(ButtonStyle.Success),
         new ButtonBuilder()
             .setCustomId('suggest_down')
             .setLabel(String(down))
-            .setEmoji('👎')
+            .setEmoji(EMOJI.down)
             .setStyle(ButtonStyle.Danger)
     );
 
@@ -84,7 +93,7 @@ module.exports = {
 
         const upVoters = new Set();
         const downVoters = new Set();
-        let statusText = '⏳ معلّق';
+        let statusText = `${EMOJI.pending} معلّق`;
         let color = 0xf59e0b;
 
         const state = () => ({
