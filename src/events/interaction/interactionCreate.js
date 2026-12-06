@@ -108,6 +108,74 @@ module.exports = {
         return;
       }
 
+      // 1.9 زر فتح نافذة تقديم اقتراح (Suggest Panel Modal)
+      if (interaction.isButton() && interaction.customId.startsWith('open_suggest_modal_')) {
+        const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder } = require('discord.js');
+        const targetChannelId = interaction.customId.replace('open_suggest_modal_', '');
+        const modal = new ModalBuilder()
+          .setCustomId(`suggest_modal_${targetChannelId}_${interaction.id}`)
+          .setTitle('تقديم اقتراح جديد');
+
+        const titleInput = new TextInputBuilder()
+          .setCustomId('suggest_title')
+          .setLabel('عنوان الاقتراح')
+          .setStyle(TextInputStyle.Short)
+          .setRequired(true)
+          .setMaxLength(100);
+
+        const bodyInput = new TextInputBuilder()
+          .setCustomId('suggest_body')
+          .setLabel('محتوى الاقتراح')
+          .setStyle(TextInputStyle.Paragraph)
+          .setRequired(true)
+          .setMaxLength(1500);
+
+        modal.addComponents(
+          new ActionRowBuilder().addComponents(titleInput),
+          new ActionRowBuilder().addComponents(bodyInput)
+        );
+
+        await interaction.showModal(modal);
+
+        const submitted = await interaction.awaitModalSubmit({
+          filter: m => m.customId === `suggest_modal_${targetChannelId}_${interaction.id}` && m.user.id === interaction.user.id,
+          time: 5 * 60 * 1000
+        }).catch(() => null);
+
+        if (submitted) {
+          const title = submitted.fields.getTextInputValue('suggest_title');
+          const idea = submitted.fields.getTextInputValue('suggest_body');
+          const targetChannel = await interaction.guild.channels.fetch(targetChannelId).catch(() => interaction.channel);
+          const shortId = Math.random().toString(36).substring(2, 10);
+          const ts = Math.floor(Date.now() / 1000);
+          const divider = '──────────────────────────────────';
+          const EMOJI = {
+            idea: '<:1549579667822878841:1578724496997752842>',
+            user: '<:1549579939060125747:1578724456946212956>',
+            calendar: '<:1549579132399128610:1578724414982201454>',
+            pending: '<:1549579715520634983:1578724384191938650>',
+            down: '<:1549579491196542987:1578724344211701933>',
+            up: '<:1549579708025540658:1578724278029918330>'
+          };
+          const embed = new EmbedBuilder()
+            .setColor(0xf59e0b)
+            .setTitle(`${EMOJI.idea} اقتراح جديد`)
+            .setDescription(
+              `${EMOJI.user} <@${submitted.user.id}> • ${submitted.user.username}\n` +
+              `${EMOJI.calendar} <t:${ts}:R> • \`${shortId}\`\n` +
+              `${divider}\n` +
+              `**${title}**\n${idea}\n` +
+              `${divider}\n` +
+              `**الحالة:** ${EMOJI.pending} معلّق\n` +
+              `${EMOJI.up} **0** • ${EMOJI.down} **0**\n` +
+              `${'⬛'.repeat(10)} 0%`
+            );
+          await targetChannel.send({ embeds: [embed] });
+          await submitted.reply({ content: '✅ تم إرسال اقتراحك بنجاح!', ephemeral: true });
+        }
+        return;
+      }
+
       // 2.0 زر فحص رصيد المحفظة (Shop / Wallet Balance Button)
       if (interaction.isButton() && interaction.customId === 'shop_balance') {
         const guildId = interaction.guild.id;
