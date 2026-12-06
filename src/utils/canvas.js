@@ -5,6 +5,11 @@ const { isSafeExternalUrl } = require('./safeUrl');
 
 // تسجيل الخطوط لضمان وضوح النصوص في ديسكورد وCanvas
 try {
+  const bundledFont = path.join(__dirname, '../assets/fonts/Cairo.ttf');
+  if (fs.existsSync(bundledFont)) {
+    GlobalFonts.registerFromPath(bundledFont, 'sans-serif');
+    GlobalFonts.registerFromPath(bundledFont, 'MainFont');
+  }
   const fontsDir = process.env.WINDIR ? path.join(process.env.WINDIR, 'Fonts') : 'C:\\Windows\\Fonts';
   if (fs.existsSync(path.join(fontsDir, 'arial.ttf'))) {
     GlobalFonts.registerFromPath(path.join(fontsDir, 'arial.ttf'), 'MainFont');
