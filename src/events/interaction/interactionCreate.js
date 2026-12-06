@@ -170,7 +170,17 @@ module.exports = {
               `${EMOJI.up} **0** • ${EMOJI.down} **0**\n` +
               `${'⬛'.repeat(10)} 0%`
             );
-          await targetChannel.send({ embeds: [embed] });
+          const { ButtonBuilder, ButtonStyle } = require('discord.js');
+          const voteRow = new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId('sp_up').setLabel('0').setEmoji(EMOJI.up).setStyle(ButtonStyle.Success),
+            new ButtonBuilder().setCustomId('sp_down').setLabel('0').setEmoji(EMOJI.down).setStyle(ButtonStyle.Danger)
+          );
+          const adminRow = new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId('sp_accept').setLabel('قبول').setEmoji('<:1549579886220419172:1578726491985019042>').setStyle(ButtonStyle.Success),
+            new ButtonBuilder().setCustomId('sp_reject').setLabel('رفض').setEmoji('<:1549579543105372200:1578740532648087633>').setStyle(ButtonStyle.Danger),
+            new ButtonBuilder().setCustomId('sp_review').setLabel('قيد الدراسة').setEmoji('🔍').setStyle(ButtonStyle.Secondary)
+          );
+          await targetChannel.send({ embeds: [embed], components: [voteRow, adminRow] });
           await submitted.reply({ content: '✅ تم إرسال اقتراحك بنجاح!', ephemeral: true });
         }
         return;

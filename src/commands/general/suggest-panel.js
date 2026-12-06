@@ -48,9 +48,9 @@ module.exports = {
             .setColor(0x5865f2)
             .setTitle(`${EMOJI.panel} | صندوق الاقتراحات`)
             .setDescription(
-                'لديك فكرة؟ شاركنا إياها.\n\n' +
+                '\nلديك فكرة؟ شاركنا إياها.\n\n' +
                 'اضغط الزر تحت وقدّم اقتراحك.\n' +
-                '──────────────────────────'
+                '────────────────────────────────────'
             );
 
         const panelRow = new ActionRowBuilder().addComponents(
