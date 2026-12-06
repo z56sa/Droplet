@@ -116,7 +116,7 @@ module.exports = {
         const lastSuggest = global._suggestCooldowns.get(interaction.user.id) || 0;
         const elapsed = Date.now() - lastSuggest;
         if (elapsed < COOLDOWN_MS) {
-          const mins = Math.ceil((COOLDOWN_MS - elapsed) / 60000);
+          const mins = Math.max(1, Math.floor((COOLDOWN_MS - elapsed) / 60000));
           const cdEmbed = new EmbedBuilder()
             .setColor(0xef4444)
             .setDescription(`<:1549579715520634983:1578724384191938650> انتظر **${mins} دقيقةً** قبل تقديم اقتراح جديد.`);
