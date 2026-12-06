@@ -186,6 +186,70 @@ module.exports = {
         return;
       }
 
+      // 1.95 أزرار التصويت والإدارة للاقتراحات (sp_up, sp_down, sp_accept, sp_reject, sp_review)
+      if (interaction.isButton() && ['sp_up', 'sp_down', 'sp_accept', 'sp_reject', 'sp_review'].includes(interaction.customId)) {
+        const { ButtonBuilder, ButtonStyle, PermissionFlagsBits } = require('discord.js');
+        if (!global._spVotes) global._spVotes = new Map();
+        const msgId = interaction.message.id;
+        if (!global._spVotes.has(msgId)) {
+          global._spVotes.set(msgId, { up: new Set(), down: new Set() });
+        }
+        const voters = global._spVotes.get(msgId);
+        const oldEmbed = interaction.message.embeds[0];
+        if (!oldEmbed) return;
+
+        let desc = oldEmbed.description || '';
+        let color = oldEmbed.color || 0xf59e0b;
+
+        if (interaction.customId === 'sp_up') {
+          if (voters.up.has(interaction.user.id)) voters.up.delete(interaction.user.id);
+          else { voters.up.add(interaction.user.id); voters.down.delete(interaction.user.id); }
+        } else if (interaction.customId === 'sp_down') {
+          if (voters.down.has(interaction.user.id)) voters.down.delete(interaction.user.id);
+          else { voters.down.add(interaction.user.id); voters.up.delete(interaction.user.id); }
+        } else {
+          if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild) && !interaction.memberPermissions?.has(PermissionFlagsBits.ModerateMembers)) {
+            return interaction.reply({ content: '❌ هذا الإجراء متاح للإدارة فقط.', flags: 64 });
+          }
+          let statusLine = '**الحالة:** ⏳ معلّق';
+          if (interaction.customId === 'sp_accept') {
+            statusLine = `**الحالة:** <:1549579886220419172:1578726491985019042> مقبول (بواسطة <@${interaction.user.id}>)`;
+            color = 0x10b981;
+          } else if (interaction.customId === 'sp_reject') {
+            statusLine = `**الحالة:** <:1549579543105372200:1578740532648087633> مرفوض (بواسطة <@${interaction.user.id}>)`;
+            color = 0xef4444;
+          } else if (interaction.customId === 'sp_review') {
+            statusLine = `**الحالة:** 🔍 قيد الدراسة (بواسطة <@${interaction.user.id}>)`;
+            color = 0x3b82f6;
+          }
+          desc = desc.replace(/\*\*الحالة:\*\* .*/, statusLine);
+        }
+
+        const upCount = voters.up.size;
+        const downCount = voters.down.size;
+        const total = upCount + downCount;
+        const ratio = total === 0 ? 0 : upCount / total;
+        const filled = Math.round(ratio * 10);
+        const bar = `${'🟩'.repeat(filled)}${'⬛'.repeat(10 - filled)} ${Math.round(ratio * 100)}%`;
+
+        desc = desc
+          .replace(/<:1549579708025540658:1578724278029918330> \*\*\d+\*\* • <:1549579491196542987:1578724344211701933> \*\*\d+\*\*/, `<:1549579708025540658:1578724278029918330> **${upCount}** • <:1549579491196542987:1578724344211701933> **${downCount}**`)
+          .replace(/[🟩⬛]+ \d+%/, bar);
+
+        const updatedEmbed = EmbedBuilder.from(oldEmbed).setColor(color).setDescription(desc);
+        const voteRow = new ActionRowBuilder().addComponents(
+          new ButtonBuilder().setCustomId('sp_up').setLabel(String(upCount)).setEmoji('<:1549579708025540658:1578724278029918330>').setStyle(ButtonStyle.Success),
+          new ButtonBuilder().setCustomId('sp_down').setLabel(String(downCount)).setEmoji('<:1549579491196542987:1578724344211701933>').setStyle(ButtonStyle.Danger)
+        );
+        const adminRow = new ActionRowBuilder().addComponents(
+          new ButtonBuilder().setCustomId('sp_accept').setLabel('قبول').setEmoji('<:1549579886220419172:1578726491985019042>').setStyle(ButtonStyle.Success),
+          new ButtonBuilder().setCustomId('sp_reject').setLabel('رفض').setEmoji('<:1549579543105372200:1578740532648087633>').setStyle(ButtonStyle.Danger),
+          new ButtonBuilder().setCustomId('sp_review').setLabel('قيد الدراسة').setEmoji('🔍').setStyle(ButtonStyle.Secondary)
+        );
+
+        return interaction.update({ embeds: [updatedEmbed], components: [voteRow, adminRow] });
+      }
+
       // 2.0 زر فحص رصيد المحفظة (Shop / Wallet Balance Button)
       if (interaction.isButton() && interaction.customId === 'shop_balance') {
         const guildId = interaction.guild.id;
