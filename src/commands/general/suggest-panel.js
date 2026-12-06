@@ -19,7 +19,8 @@ const EMOJI = {
     up: '<:1549579708025540658:1578724278029918330>',
     accept: '<:1549579886220419172:1578726491985019042>',
     reject: '<:1549579543105372200:1578740532648087633>',
-    review: '🔍'
+    review: '🔍',
+    panel: '<:1549579552299155497:1579117332213670061>'
 };
 
 function buildProgressBar(up, down, length = 10) {
@@ -45,14 +46,18 @@ module.exports = {
 
         const panelEmbed = new EmbedBuilder()
             .setColor(0x5865f2)
-            .setTitle('💬 | صندوق الاقتراحات')
-            .setDescription('لديك فكرة؟ شاركنا إياها.\n\nاضغط الزر تحت وقدّم اقتراحك.');
+            .setTitle(`${EMOJI.panel} | صندوق الاقتراحات`)
+            .setDescription(
+                'لديك فكرة؟ شاركنا إياها.\n\n' +
+                'اضغط الزر تحت وقدّم اقتراحك.\n' +
+                '──────────────────────────'
+            );
 
         const panelRow = new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId(`open_suggest_modal_${targetChannel.id}`)
-                .setLabel('تقديم اقتراح')
-                .setEmoji('💡')
+                .setLabel('تقديم اقتراح |')
+                .setEmoji(EMOJI.idea)
                 .setStyle(ButtonStyle.Primary)
         );
 
