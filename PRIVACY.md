@@ -1,4 +1,4 @@
-# 🔒 Privacy Policy for Droplet
+# 🔒 Privacy Policy for Nebula
 
 *Last updated: August 2026*
 
@@ -28,7 +28,7 @@ Server owners can request complete data reset and deletion by removing the bot f
 
 # 🔒 سياسة الخصوصية (باللغة العربية)
 
-نحن في **Droplet** نلتزم بحماية خصوصية بياناتك:
+نحن في **Nebula** نلتزم بحماية خصوصية بياناتك:
 1. **البيانات المجمعة:** معرّفات ديسكورد العامة (User ID, Guild ID) لحفظ الرصيد، اللفلات، وإعدادات السيرفر.
 2. **ما لا نجمعه:** لا نقرأ ولا نخزن الرسائل الخاصة أو المحادثات إطلاقاً.
 
