@@ -111,6 +111,17 @@ module.exports = {
       // 1.9 زر فتح نافذة تقديم اقتراح (Suggest Panel Modal)
       if (interaction.isButton() && interaction.customId.startsWith('open_suggest_modal_')) {
         const { ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder } = require('discord.js');
+        if (!global._suggestCooldowns) global._suggestCooldowns = new Map();
+        const COOLDOWN_MS = 60 * 60 * 1000;
+        const lastSuggest = global._suggestCooldowns.get(interaction.user.id) || 0;
+        const elapsed = Date.now() - lastSuggest;
+        if (elapsed < COOLDOWN_MS) {
+          const mins = Math.ceil((COOLDOWN_MS - elapsed) / 60000);
+          const cdEmbed = new EmbedBuilder()
+            .setColor(0xef4444)
+            .setDescription(`<:1549579715520634983:1578724384191938650> انتظر **${mins} دقيقةً** قبل تقديم اقتراح جديد.`);
+          return interaction.reply({ embeds: [cdEmbed], flags: 64 });
+        }
         const targetChannelId = interaction.customId.replace('open_suggest_modal_', '');
         const modal = new ModalBuilder()
           .setCustomId(`suggest_modal_${targetChannelId}_${interaction.id}`)
@@ -181,6 +192,7 @@ module.exports = {
             new ButtonBuilder().setCustomId('sp_review').setLabel('قيد الدراسة').setEmoji('🔍').setStyle(ButtonStyle.Secondary)
           );
           await targetChannel.send({ embeds: [embed], components: [voteRow, adminRow] });
+          global._suggestCooldowns.set(submitted.user.id, Date.now());
           await submitted.reply({ content: '✅ تم إرسال اقتراحك بنجاح!', ephemeral: true });
         }
         return;
